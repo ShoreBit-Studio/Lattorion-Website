@@ -89,6 +89,8 @@ function selectView(core){
   if(core){
     const img=tool.querySelector('img');
     img.src=tool.querySelector('a').href='assets/'+['core-wallet-en-1280','mining','node','explorer'][i]+'.png';
+    img.srcset=img.getAttribute('src').replace('.png','.webp');
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:.4},{opacity:1}],{duration:280});
     img.alt='Core · '+values[i];tool.querySelector('p').textContent=values[i]+' · '+t('Sample data','Beispieldaten',"Données fictives","Datos ficticios");
   } else tool.querySelector('p').textContent=values[i]+' · '+(i?t('No public package','Kein öffentliches Paket',"Aucun paquet public","Sin paquete público"):t('Internal build only','Nur interner Build',"Version interne","Versión interna"));
  });

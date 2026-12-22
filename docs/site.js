@@ -3,6 +3,7 @@ const preview = document.querySelector('dialog');
 document.querySelector('#zoom').onclick = e => {
   if (preview.showModal && !e.ctrlKey && !e.metaKey) {
     e.preventDefault();
+    preview.querySelector('img').src=e.currentTarget.href;
     preview.showModal();
   }
 };
@@ -99,7 +100,7 @@ for (const choice of choices) {
     const url = 'assets/'+choice.dataset.image+'.png';
     zoom.href = preview.querySelector('a').href = url;
     for (const img of [zoom.querySelector('img'),preview.querySelector('img')]) {
-      img.src = url;
+      if(zoom.contains(img)){img.srcset=url.replace('.png','.webp');img.src=url}
       img.alt = 'Lattorion Core '+name+local(' with simulated local data',' mit Beispieldaten',' avec données fictives',' con datos ficticios');
     }
     document.querySelector('figcaption strong').textContent = name;
