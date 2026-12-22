@@ -14,7 +14,7 @@
 
 <link rel="stylesheet" href="portal.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="stylesheet" href="navigation.css"><!-- generated --><link rel="canonical" href="https://shorebit-studio.github.io/Lattorion-Website/es.html"><meta property="og:url" content="https://shorebit-studio.github.io/Lattorion-Website/es.html"><meta property="og:title" content="Lattorion Network · Minería y seguridad"><meta property="og:description" content="Desarrollamos una cadena de bloques independiente con minería por CPU y GPU y firmas poscuánticas. Una aplicación reúne monedero, minero y nodo completo en tu PC."><meta property="og:image" content="https://shorebit-studio.github.io/Lattorion-Website/assets/social-index.png"><meta name="twitter:card" content="summary_large_image"><!-- endgenerated --><meta name="robots" content="noindex,nofollow"></head>
+<link rel="stylesheet" href="navigation.css"><!-- generated --><link rel="canonical" href="https://shorebit-studio.github.io/Lattorion-Website/es.html"><meta property="og:url" content="https://shorebit-studio.github.io/Lattorion-Website/es.html"><meta property="og:title" content="Lattorion Network · Minería y seguridad"><meta property="og:description" content="Desarrollamos una cadena de bloques independiente con minería por CPU y GPU y firmas poscuánticas. Una aplicación reúne monedero, minero y nodo completo en tu PC."><meta property="og:image" content="https://shorebit-studio.github.io/Lattorion-Website/assets/social-index.png"><meta name="twitter:card" content="summary_large_image"><!-- endgenerated --><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="refine.css"></head>
 <body id="overview"><a class="skip" href="#content">Ir al contenido</a>
 <header><div class="wrap bar">
 <a href="es.html"><img src="assets/logo.svg" alt="Lattorion" width="158"></a>
@@ -27,16 +27,15 @@
 <div class="constellation" aria-hidden="true"></div><div class="art" aria-hidden="true"><canvas id="mark" width="1500" height="1140"></canvas><img src="assets/signet.svg" alt=""></div>
 <div class="intro">
 <div class="label">Lattorion Network</div>
-<h1>Proof of Work.<br><em>Rediseñado para<br>la era cuántica.</em></h1>
-<p>Desarrollamos una cadena de bloques independiente con minería por CPU y GPU y firmas poscuánticas. Una aplicación reúne monedero, minero y nodo completo en tu PC.</p>
-<div class="actions"><a class="primary" href="#core">Descubrir Core <span>→</span></a><a href="mining-es.html">Explorar LAWP-0 <span>↓</span></a></div>
+<h1>Proof of Work.<br><em>Diseñado para la era cuántica.</em></h1><p>Lattorion combina firmas poscuánticas con un protocolo de minería para PC de uso cotidiano. Core reúne monedero, minero, nodo completo y explorador de bloques.</p>
+<div class="actions"><a class="primary" href="#core">Explorar Core</a><a href="mining-es.html">Entender LAWP-0</a></div>
 </div><button id="motion" aria-label="Pausar animaciones" title="Pausar animaciones">Ⅱ</button></div></section>
 <div class="wrap why"><div class="label">¿Qué distingue a Lattorion?</div></div><div class="highlights wrap">
 <a href="#technology"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><div><b>Minería LAWP-0</b>CPU y GPU por turnos</div></a>
 <a href="#signatures"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q1 7 9 11 8-4 9-11V6Z M8 12l3 3 5-6"/></svg><div><b>Firmas poscuánticas</b>ML-DSA-65 para pagos en LTOR</div></a>
 <a href="#core"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M5 13h14"/></svg><div><b>Todo en Core</b>Monedero, minero y nodo completo</div></a>
 </div>
-<div class="wrap shortcuts"><a href="mining-es.html">Minería LAWP-0 →</a><a href="core-es.html">Lattorion Core →</a><a href="tokenomics-es.html">Emisión de LTOR →</a><a href="explorer-es.html">Explorador de bloques →</a></div><section id="core"><div class="wrap">
+<div class="wrap shortcuts"><a href="mining-es.html">Minería LAWP-0</a><a href="core-es.html">Lattorion Core</a><a href="tokenomics-es.html">Emisión de LTOR</a><a href="explorer-es.html">Explorador de bloques</a></div><section id="core"><div class="wrap">
 <div class="label">Lattorion Core</div>
 <h2>Una aplicación. <em>Cuatro vistas.</em></h2>
 <div class="gallery">
@@ -57,21 +56,21 @@
 </div><div><small>Prueba de trabajo experimental</small><h3>LAWP-0</h3>
 <p>En LAWP-0 la tarjeta gráfica necesita primero un resultado de la CPU. Elige un paso para seguir una ronda.</p>
 <div class="sequence" role="group" aria-label="Ronda de minería">
-<button aria-pressed="true" data-copy="La CPU ejecuta Argon2d en memoria. Una comprobación SHA-256 decide si el resultado avanza.">CPU</button><span>→</span>
-<button aria-pressed="false" data-copy="La GPU busca en paralelo un resultado SHA-256 inferior al objetivo.">GPU</button><span>→</span>
+<button aria-pressed="true" data-copy="La CPU ejecuta Argon2d en memoria. Una comprobación SHA-256 decide si el resultado avanza.">CPU</button>
+<button aria-pressed="false" data-copy="La GPU busca en paralelo un resultado SHA-256 inferior al objetivo.">GPU</button>
 <button aria-pressed="false" data-copy="Ambos resultados pasan a la ronda siguiente. El nodo verifica la solución.">Prueba</button>
 </div>
 <p class="explanation" aria-live="polite">La CPU ejecuta Argon2d en memoria. Una comprobación SHA-256 decide si el resultado avanza.</p>
-<details><summary>Cómo se conectan las fases</summary><p>La segunda ronda depende de la primera. No se ha demostrado una distribución fija ni resistencia a ASIC.</p></details></div></article>
+<button id="round" data-stop="Parar">Reproducir ronda</button><details><summary>Cómo se conectan las fases</summary><p>La segunda ronda depende de la primera. No se ha demostrado una distribución fija ni resistencia a ASIC.</p></details></div></article>
 <article class="feature" id="signatures">
-<div class="shield" aria-hidden="true"><div><img src="assets/signet.svg" alt=""></div></div>
+<div class="shield" aria-hidden="true"><output>01 / 04</output><div><img src="assets/signet.svg" alt=""></div></div>
 <div><small>Seguridad de las transacciones</small><h3>Firmas poscuánticas</h3>
 <p>La red local usa ML-DSA-65, un esquema basado en retículos definido en FIPS 204. Sigue un pago hasta otro nodo.</p>
 <div class="sequence" role="group" aria-label="Pago">
-<button aria-pressed="true" data-copy="Core selecciona salidas sin gastar. Revisa el importe y el destinatario antes de firmar.">Preparar</button><span>→</span>
-<button aria-pressed="false" data-copy="Tu clave permanece en el dispositivo al firmar.">Firmar</button><span>→</span>
+<button aria-pressed="true" data-copy="Core selecciona salidas sin gastar. Revisa el importe y el destinatario antes de firmar.">Preparar</button>
+<button aria-pressed="false" data-copy="Tu clave permanece en el dispositivo al firmar.">Firmar</button>
 <button aria-pressed="false" data-copy="Los nodos verifican la firma y la disponibilidad de las salidas.">Verificar</button>
-</div>
+<button aria-pressed="false" data-copy="Un minero incluye el pago en un bloque. Tu nodo verifica el bloque antes de contar la primera confirmación.">Bloque</button></div>
 <p class="explanation" aria-live="polite">Core selecciona salidas sin gastar. Revisa el importe y el destinatario antes de firmar.</p>
 <details><summary>Qué protege la firma</summary><p>Cambiar el importe o el destinatario invalida la firma. Falta una revisión independiente del sistema.</p></details></div></article>
 </div></div></section>
@@ -80,13 +79,13 @@
 <h2>Pagos entre bloques.</h2>
 <p>¿Pagar un vídeo por minuto? Los canales permiten firmar cambios de saldo sin esperar un bloque cada vez.</p>
 <p>Sin un canal compartido, un intermediario puede reenviar el pago en el laboratorio. Prueba el ejemplo.</p>
-<button id="route">Seguir el pago →</button></div>
+<button id="route">Seguir el pago</button></div>
 <div class="network">
 <small>Ejemplo · 10 unidades de prueba</small>
 <div class="nodes"><div>Alice<b>20</b></div><i></i><div>Bob<b>20</b></div><i></i><div>Carol<b>0</b></div></div>
 <p role="status">Alice y Carol tienen cada una un canal con Bob.</p>
 </div></div>
-<a class="more" href="technology-es.html">Guía técnica →</a> <a class="more" href="whitepaper-es.html">Libro blanco →</a>
+<a class="more" href="technology-es.html">Guía técnica</a> <a class="more" href="whitepaper-es.html">Libro blanco</a>
 </div></section>
 <section id="light"><div class="wrap feature">
 <div class="device" aria-label="Concepto con datos ficticios" role="img">
@@ -97,15 +96,15 @@
 <p>Queremos permitir pagos móviles en LTOR sin descargar toda la cadena. Las claves quedarían en el dispositivo.</p>
 <p>Falta definir qué verificará el monedero por sí mismo. La imagen muestra un concepto de diseño.</p></div>
 </div></section>
-<section id="roadmap"><div class="wrap">
+<section id="comparison"><div class="wrap"><div class="label">Arquitectura</div><h2 id="compare-title">Tres redes en comparación</h2><table aria-labelledby="compare-title"><thead><tr><th scope="col">Red</th><th scope="col">Consenso</th><th scope="col">Registro</th><th scope="col">Estado</th></tr></thead><tbody><tr><th scope="row">Lattorion</th><td data-key="Consenso">Proof of Work</td><td data-key="Registro">UTXO</td><td data-key="Estado">Pruebas locales</td></tr><tr><th scope="row">Bitcoin</th><td data-key="Consenso">Proof of Work</td><td data-key="Registro">UTXO</td><td data-key="Estado">Red principal pública</td></tr><tr><th scope="row">Ethereum</th><td data-key="Consenso">Proof of Stake</td><td data-key="Registro">Cuentas</td><td data-key="Estado">Red principal pública</td></tr></tbody></table><div class="sources">Fuentes<a href="technology-es.html">Lattorion</a><a href="https://developer.bitcoin.org/devguide/block_chain.html">Bitcoin PoW</a><a href="https://developer.bitcoin.org/devguide/transactions.html">Bitcoin UTXO</a><a href="https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/">Ethereum PoS</a><a href="https://ethereum.org/en/developers/docs/accounts/">Ethereum · Cuentas</a></div></div></section><section id="roadmap"><div class="wrap">
 <div class="label">Hoja de ruta</div><h2>Nuestro desarrollo</h2>
 <ol class="timeline">
-<li><small>Pruebas locales</small><h3>Core y red</h3><p>Probamos pagos firmados, creación de bloques y sincronización entre nodos aislados.</p></li>
-<li><small>En curso</small><h3>Fiabilidad</h3><p>Faltan comparaciones de hardware, pruebas largas de recuperación y revisión independiente.</p></li>
-<li><small>Previsto</small><h3>Red pública de pruebas</h3><p>Operadores independientes probarán las interrupciones de conexión.</p></li>
-<li><small>Pendiente de aprobación</small><h3>Red principal</h3><p>Falta aprobar el consenso, las reglas monetarias y el lanzamiento. No hay fecha.</p></li>
+<li><small>Pruebas locales</small><details><summary>Core y red</summary><p>Probamos pagos firmados, creación de bloques y sincronización entre nodos aislados.</p></details></li>
+<li><small>En curso</small><details open><summary>Fiabilidad</summary><p>Faltan comparaciones de hardware, pruebas largas de recuperación y revisión independiente.</p></details></li>
+<li><small>Previsto</small><details><summary>Red pública de pruebas</summary><p>Operadores independientes probarán las interrupciones de conexión.</p></details></li>
+<li><small>Pendiente de aprobación</small><details><summary>Red principal</summary><p>Falta aprobar el consenso, las reglas monetarias y el lanzamiento. No hay fecha.</p></details></li>
 </ol>
-<a class="more" href="journal-es.html">Diario de desarrollo →</a>
+<a class="more" href="journal-es.html">Diario de desarrollo</a>
 </div></section>
 <section id="network" data-feed=""><div class="wrap">
 <div class="label">Monitor de red</div><h2>Estadísticas de red</h2>
@@ -130,8 +129,8 @@
 </div></section>
 <section id="community"><div class="wrap"><div class="label">Comunidad</div><h2>Únete a la conversación</h2>
 <div class="pair">
-<a href="https://discord.com/channels/1583557159625429054"><b>Discord ↗</b>Acceso para miembros del servidor Lattorion para consultas y errores.</a>
-<a href="https://bitcointalk.org/index.php?board=159.0"><b>Bitcointalk ↗</b>Foro general de anuncios sin enlace directo al proyecto.</a></div>
+<a href="https://discord.com/channels/1583557159625429054"><b>Discord </b>Acceso para miembros del servidor Lattorion para consultas y errores.</a>
+<a href="https://bitcointalk.org/index.php?board=159.0"><b>Bitcointalk </b>Foro general de anuncios sin enlace directo al proyecto.</a></div>
 </div></section>
 </main>
 <div class="wrap terms"><b>Términos técnicos</b><details><summary>UTXO</summary><p>Una salida sin gastar disponible para un pago futuro.</p></details><details><summary>ML-DSA</summary><p>Una firma que permite verificar un pago sin conocer la clave privada.</p></details><details><summary>LAWP-0</summary><p>Nuestra prueba de trabajo experimental alterna trabajo de memoria y búsqueda paralela.</p></details><details><summary>Pulse</summary><p>Canales experimentales para intercambiar saldos firmados entre bloques.</p></details></div><footer><div class="wrap footlinks"><a href="mining-es.html">Minería LAWP-0</a><a href="security-es.html">Seguridad poscuántica</a><a href="tokenomics-es.html">Emisión de LTOR</a><a href="explorer-es.html">Explorador de bloques</a><a href="downloads-es.html">Descargas</a><a href="developers-es.html">Portal de desarrollo</a><a href="media-es.html">Kit de prensa</a></div><div class="wrap">
@@ -139,10 +138,10 @@
 <div><a href="es.html"><img src="assets/logo.svg" width="154" alt="Inicio de Lattorion"></a>
 <p>Investigación independiente sobre cadenas de bloques.<br>Solo versiones locales.</p></div>
 <div><b>Explorar</b><a href="es.html#core">Lattorion Core</a><a href="es.html#pulse">Pulse</a><a href="es.html#light">Light Wallet</a><a href="es.html#network">Estadísticas de red</a></div>
-<div><b>Investigación</b><a href="technology-es.html">Tecnología</a><a href="whitepaper-es.html">Libro blanco</a><a href="lattorion-whitepaper-es.pdf" download>PDF ↓</a><a href="journal-es.html">Diario</a></div>
-<div><b>Proyecto</b><a href="es.html#roadmap">Hoja de ruta</a><a href="es.html#faq">FAQ</a><a href="es.html#community">Comunidad</a><a href="#overview">Volver arriba ↑</a></div>
+<div><b>Investigación</b><a href="technology-es.html">Tecnología</a><a href="whitepaper-es.html">Libro blanco</a><a href="lattorion-whitepaper-es.pdf" download>PDF</a><a href="journal-es.html">Diario</a></div>
+<div><b>Proyecto</b><a href="es.html#roadmap">Hoja de ruta</a><a href="es.html#faq">FAQ</a><a href="es.html#community">Comunidad</a><a href="#overview">Volver arriba</a></div>
 </div>
 <div class="notice"><b>Seguridad</b><p>Sin red principal ni descarga oficial. Nunca introduzcas claves o frases secretas en sitios web. No ofrecemos soporte por mensajes privados no solicitados.</p></div>
 </div></footer>
-<dialog aria-label="Vista previa de Core"><form method="dialog"><button aria-label="Cerrar vista previa">Cerrar ×</button></form><img src="assets/core-wallet-en-1280.png" alt="Core con datos ficticios"><a href="assets/core-wallet-en-1280.png">Tamaño completo ↗</a></dialog>
-<button id="up" hidden aria-label="Volver arriba">↑</button><dialog id="finder" data-empty="Sin resultados"><form method="dialog"><button aria-label="Cerrar">×</button></form><label for="query">Buscar en Lattorion</label><input id="query" type="search" maxlength="100" autocomplete="off"><div id="matches" aria-live="polite"></div></dialog></body></html>
+<dialog aria-label="Vista previa de Core"><form method="dialog"><button aria-label="Cerrar vista previa">Cerrar ×</button></form><img src="assets/core-wallet-en-1280.png" alt="Core con datos ficticios"><a href="assets/core-wallet-en-1280.png">Tamaño completo</a></dialog>
+<button id="up" hidden aria-label="Volver arriba"></button><dialog id="finder" data-empty="Sin resultados"><form method="dialog"><button aria-label="Cerrar">×</button></form><label for="query">Buscar en Lattorion</label><input id="query" type="search" maxlength="100" autocomplete="off"><div id="matches" aria-live="polite"></div></dialog></body></html>

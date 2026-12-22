@@ -26,4 +26,14 @@ for(const [x,y] of [[22,248],[122,95],[221,160],[380,55],[528,118],[604,266],[49
  dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',3);
  svg.append(dot);
 }
-svg.append(svg.firstElementChild.cloneNode());
+const net=svg.firstElementChild;
+net.setAttribute('d',net.getAttribute('d')+' M22 248L221 160L242 360L492 350L528 118 M112 380L221 160L528 118 M122 95L380 55L492 350');
+for(const [x,y] of [[420,326],[454,314],[491,301]]){
+  const star=svg.querySelector('circle').cloneNode();
+  star.setAttribute('cx',x);
+  star.setAttribute('cy',y);
+  star.setAttribute('r',4);
+  star.classList.add('orion');
+  svg.append(star);
+}
+svg.append(net.cloneNode());

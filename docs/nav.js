@@ -35,7 +35,7 @@ languages.onchange=()=>switchTo(languages.selectedOptions[0]);
 function paint(){
   const light=preference('theme')==='light';
   document.documentElement.classList.toggle('light',light);
-  theme.textContent=light?'☾':'☼';
+  glyph(theme,light?'moon':'sun');
   theme.setAttribute('aria-pressed',String(light));
 }
 paint();
@@ -46,7 +46,7 @@ function dismiss(except){
 function toggleMenu(open){
   links.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',String(open));
-  menu.textContent=open?'×':'☰';
+  glyph(menu,open?'close':'menu');
   if(!open)dismiss();
 }
 menu.onclick=()=>toggleMenu(!links.classList.contains('open'));
@@ -120,3 +120,29 @@ document.addEventListener('keydown',e=>{
   }
 });
 addEventListener('pageshow',()=>{selectLanguage();paint();toggleMenu(false)});
+function glyph(el,name){
+  const paths={
+    menu:'M3 6H21M3 12H21M3 18H21',close:'M5 5L19 19M19 5L5 19',
+    top:'M5 15L12 8L19 15',sun:'M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12',
+    moon:'M20 15A9 9 0 0 1 9 4A9 9 0 1 0 20 15Z',
+    pause:'M9 5V19M15 5V19',play:'M7 4L20 12L7 20Z',check:'M4 13L10 19L21 5',
+    zoom:'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15'
+  };
+  el.innerHTML='<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+}
+glyph(menu,'menu');
+glyph(up,'top');
+document.querySelectorAll('dialog form button').forEach(el=>glyph(el,'close'));
+const settings=document.createElement('div');
+settings.className='preferences';
+links.append(settings);
+function layout(){
+  if(drawer.matches)settings.append(languages,theme);
+  else{
+    const tools=document.querySelector('.utilities');
+    tools.append(theme);
+    tools.after(languages);
+  }
+}
+layout();
+drawer.addEventListener('change',layout);

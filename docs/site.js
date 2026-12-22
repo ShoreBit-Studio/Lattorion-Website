@@ -85,6 +85,7 @@ hero.addEventListener('pointermove', e => {
   const rect = art.getBoundingClientRect();
   const x = (e.clientX - rect.x) / rect.width - .5;
   const y = (e.clientY - rect.y) / rect.height - .5;
+  art.style.setProperty('--shine',Math.max(0,Math.min(100,(x+.5)*100))+'%');
   art.style.rotate = [ -y, x, 0, Math.min(13,Math.hypot(x,y)*28)+'deg' ].join(' ');
 });
 hero.onpointerleave = reduced.onchange = () => art.style.rotate = '';
@@ -115,13 +116,46 @@ route.onclick = () => {
   network.querySelector('p').textContent = sent
     ? local("Alice pays 10 and Carol receives 10. Bob gains 10 on one channel and spends 10 on the other.","Alice zahlt 10, Carol erhält 10. Bobs Saldo bleibt gleich.","Alice paie 10 et Carol reçoit 10. Le solde de Bob reste identique.","Alice paga 10 y Carol recibe 10. El saldo de Bob no cambia.")
     : local("Alice and Carol each have a channel with Bob.","Alice und Carol haben jeweils einen Kanal mit Bob.","Alice et Carol ont chacune un canal avec Bob.","Alice y Carol tienen cada una un canal con Bob.");
-  route.textContent = sent ? local("Reset example \u21ba","Zurücksetzen ↺","Réinitialiser ↺","Reiniciar ↺") : local("Trace a payment \u2192","Zahlung verfolgen →","Suivre le paiement →","Seguir el pago →");
+  route.textContent = sent ? local("Reset example","Zurücksetzen","Réinitialiser","Reiniciar") : local("Trace a payment","Zahlung verfolgen","Suivre le paiement","Seguir el pago");
 };
 
 const motion = document.querySelector('#motion');
 motion.onclick = () => {
   const paused = document.body.classList.toggle('paused');
-  motion.textContent = paused ? '▷' : 'Ⅱ';
+  glyph(motion,paused?'play':'pause');
   motion.title = paused ? local("Resume animations","Animationen fortsetzen","Reprendre les animations","Reanudar animaciones") : local("Pause animations","Animationen pausieren","Suspendre les animations","Pausar animaciones");
   motion.setAttribute('aria-label',motion.title);
 };
+glyph(motion,'pause');
+glyph(document.querySelector('.proof'),'check');
+glyph(zoom.appendChild(document.createElement('span')),'zoom');
+const round=document.querySelector('#round');
+const labelRound=round.textContent;
+round.parentElement.querySelector('.sequence').before(round);
+const phases=[...document.querySelectorAll('.flow + div .sequence button')];
+const steps=document.querySelectorAll('#signatures .sequence button');
+steps.forEach((button,i)=>button.addEventListener('click',()=>{
+  const output=document.querySelector('.shield output');
+  output.textContent='0'+(i+1)+' / 04';
+  output.style.setProperty('--progress',25*(i+1)+'%');
+}));
+let timer;
+function stopRound(){
+  clearInterval(timer);
+  timer=null;
+  round.textContent=labelRound;
+}
+phases.forEach(button=>button.addEventListener('click',stopRound));
+round.onclick=()=>{
+  if(timer)return stopRound();
+  let i=0;
+  phases[i].click();
+  round.textContent=round.dataset.stop;
+  timer=setInterval(()=>{
+    // Reuse the step renderer without firing the manual stop handler.
+    phases[++i].onclick();
+    if(i===phases.length-1)stopRound();
+  },3600);
+};
+motion.addEventListener('click',stopRound);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRound()});
