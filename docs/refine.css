@@ -7,7 +7,8 @@ header .preferences{display:none}
 .actions a,button,.return,.shortcuts a{font-family:Manrope,sans-serif;font-weight:650;border-radius:14px;min-height:44px;justify-content:center;text-align:center}
 .actions a{padding:14px 22px;line-height:1.35}
 .actions .primary{background:linear-gradient(112deg,#8044e6,#562bd2);color:white}
-.intro h1{max-width:56%;text-wrap:balance;font-size:clamp(34px,4.7vw,72px);line-height:1.1;letter-spacing:-.048em}
+.hero .wrap{margin-inline:auto}
+html .hero .intro h1{max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:balance;font-size:clamp(32px,4.25vw,64px);line-height:1.1;letter-spacing:-.048em}
 .intro p{color:#d2cfea;text-wrap:pretty}
 h2,h3{text-wrap:balance}
 article.feature,.tool,.highlights,.pair a,.metrics>div{border:1px solid var(--edge);background:linear-gradient(140deg,#9b72ff10,transparent 58%),var(--surface);box-shadow:inset 0 1px #ffffff08}
@@ -41,8 +42,19 @@ header .utilities button,header #menu,header #theme{height:44px;width:44px}
 header .preferences{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--edge)}
 header .preferences select.lang{width:140px;max-width:65%;font-size:15px;min-height:44px;padding:8px}
 }
+@media(min-width:801px){
+.hero .wrap{width:min(86%,1220px);padding-block:clamp(72px,7vw,110px)}
+html .hero .intro{width:53%;max-width:none}
+html .hero .intro p{max-width:min(96%,540px)}
+.hero .art{right:-12%}
+.hero .constellation{right:-5%;width:55%}
+}
+@media(min-width:801px) and (max-width:990px){
+.hero .actions{gap:8px}
+.hero .actions a{padding:12px 10px;font-size:13px}
+}
 @media(max-width:800px){
-.intro h1{max-width:100%;font-size:clamp(29px,8.8vw,58px);margin:18px 0;text-wrap:pretty}
+html .hero .intro h1{font-size:clamp(27px,8.45vw,52px);margin:18px 0}
 .intro p{font-size:clamp(15px,4vw,18px);line-height:1.6}
 .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
 .hero .actions a{padding:10px 6px!important;font-size:clamp(12px,3.35vw,15px)!important;min-height:49px;height:100%}
@@ -54,7 +66,7 @@ header .preferences select.lang{width:140px;max-width:65%;font-size:15px;min-hei
 #comparison tbody th{background:#8751f714}
 .shield div{max-width:120px}
 }
-@media(max-width:360px){.hero .actions{grid-template-columns:1fr}.intro h1{font-size:8.45vw}}
+@media(max-width:360px){.hero .actions{grid-template-columns:1fr}html .hero .intro h1{font-size:8.2vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 }
 
