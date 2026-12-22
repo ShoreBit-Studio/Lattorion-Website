@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070917">
+<meta name="description" content="Lokale Prüfung, Post-Quanten-Signaturen und wechselnde Arbeitsphasen am PC.">
+<title>Lattorion · Technisches Whitepaper</title>
+<link rel="icon" href="assets/signet.svg">
+<link rel="stylesheet" href="style.css">
+<script src="nav.js" defer></script>
+
+
+<link rel="stylesheet" href="portal.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- generated --><link rel="canonical" href="https://shorebit-studio.github.io/Lattorion-Website/whitepaper-de.html"><meta property="og:url" content="https://shorebit-studio.github.io/Lattorion-Website/whitepaper-de.html"><meta property="og:title" content="Lattorion · Technisches Whitepaper"><meta property="og:description" content="Lokale Prüfung, Post-Quanten-Signaturen und wechselnde Arbeitsphasen am PC."><meta property="og:image" content="https://shorebit-studio.github.io/Lattorion-Website/assets/social-index.png"><meta name="twitter:card" content="summary_large_image"><!-- endgenerated --><meta name="robots" content="noindex,nofollow"></head>
+<body id="overview"><a class="skip" href="#content">Zum Inhalt</a>
+<header><div class="wrap bar">
+<a href="de.html"><img src="assets/logo.svg" alt="Lattorion" width="158"></a>
+<nav id="links" aria-label="Menu"><a href="de.html">Übersicht</a><details><summary>Produkte</summary><div><a href="core-de.html">Lattorion Core</a><a href="start-de.html">Erste Schritte</a><a href="downloads-de.html">Downloads</a></div></details><details><summary>Technik</summary><div><a href="mining-de.html">LAWP-0 Mining</a><a href="pulse-de.html">Lattorion Pulse</a><a href="security-de.html">Post-Quanten-Sicherheit</a><a href="tokenomics-de.html">LTOR-Ausgabe</a><a href="technology-de.html">Leitfaden</a><a href="whitepaper-de.html" aria-current="page">Whitepaper</a></div></details><details><summary>Netzwerk</summary><div><a href="explorer-de.html">Blockexplorer</a><a href="dashboard-de.html">Netzwerkdaten</a><a href="progress-de.html">Entwicklungsstand</a></div></details><details><summary>Ressourcen</summary><div><a href="developers-de.html">Entwicklerportal</a><a href="journal-de.html">Journal</a><a href="media-de.html">Medienpaket</a><a href="de.html#community">Community</a><a href="de.html#faq">FAQ</a></div></details></nav><select class="lang" aria-label="Sprache"><option lang="en" value="index.html">English</option><option lang="de" value="de.html" selected>Deutsch</option><option lang="fr" value="fr.html">Français</option><option lang="es" value="es.html">Español</option></select>
+<span class="status">In Entwicklung</span>
+<button id="menu" aria-label="Menü" aria-expanded="false" aria-controls="links">☰</button>
+</div></header>
+<main id="content" class="reading wrap paper">
+<section class="cover">
+<img src="assets/logo.svg" alt="Lattorion" width="180">
+<div class="label">Technisches Whitepaper · Entwurf 0.1</div>
+<h1>Lattorion Network</h1>
+<p class="lead">Lokale Prüfung, Post-Quanten-Signaturen und wechselnde Arbeitsphasen am PC.</p>
+<div class="actions"><a class="primary" href="lattorion-whitepaper-de.pdf" download>PDF ↓</a></div>
+<h2>Zusammenfassung</h2>
+<p>LTOR-Zahlungen sollen sich auf demselben PC signieren und im Block prüfen lassen. Core vereint Wallet, Miner, Explorer und Full Node. Die Node läuft unabhängig von der Website.</p>
+<p>Dieser Entwurf beschreibt lokale Implementierung, LAWP-0 und Kanalforschung. Er legt keine Mainnet-Regeln fest und kündigt keine Veröffentlichung an.</p>
+<div class="contents"><a href="#payments">02 · Zahlungen und Schlüssel</a><a href="#work">03 · Wechselnde Arbeitsphasen</a><a href="#chain">04 · Zweige und Anreize</a><a href="#peers">05 · Peers und Kanäle</a><a href="#limits">06 · Nachweise und Grenzen</a></div>
+<p class="ref">21. Dezember 2026 · Core 394e57f · Lokale Profile</p>
+</section>
+<section id="payments"><small>02 / Freigabe</small><h2>Zahlungen und Schlüssel</h2>
+<p class="lead">Die Wallet signiert die Verwendung bestimmter Ausgänge. Jede Node prüft die Gültigkeit unabhängig.</p>
+<h3>Werte verfolgen</h3>
+<p>Jeder unverbrauchte Ausgang (UTXO) hat Wert und Ausgabebedingung. Nodes prüfen Referenzen im jeweiligen Zweig und Signaturen, lehnen doppelte oder verbrauchte Eingänge ab und ersetzen verbrauchte Ausgänge durch neue.</p>
+<div class="formula">5 + 5 = 6 Zahlung + 4 Wechselgeld</div>
+<p>Beide Ausgänge werden vollständig ausgegeben. Im gebührenfreien Beispiel geht der Rest zurück. Sonst entspricht die Gebühr der Differenz zwischen Ein- und Ausgängen. Alle Beträge sind ganzzahlig.</p>
+<h3>Signaturumfang</h3>
+<p>RustCrypto ML-DSA-65 prüft dieselbe kanonische Nachricht und denselben Kontext wie beim Signieren. Änderungen an Betrag oder Empfänger brechen die Signatur. Neue Verfahren brauchen eigene Kompatibilitätsregeln.</p>
+<p>Der öffentliche Schlüssel belegt 1.952 Byte. Für Durchsatz zählen signierte Größe, Weiterleitung und Prüfzeit.</p>
+<h3>Lokale Verwahrung</h3>
+<p>Keystore v1 schützt einen 32-Byte-Seed mit Argon2id (64 MiB, drei Durchläufe, eine Lane) und XChaCha20-Poly1305. Datei und Passphrase sind erforderlich. Ein kompromittierter entsperrter PC bleibt ein Risiko.</p>
+<p class="ref">Projektquellen · CRYPTOGRAPHY.md, WALLET.md, TOKENOMICS.md</p></section>
+<section id="work"><small>03 / Mining</small><h2>Wechselnde Arbeitsphasen</h2>
+<p class="lead">Die zweite Suche hängt von der ersten ab. Der Nachweis enthält erfolgreiche Eingaben zur Rekonstruktion.</p>
+<h3>Eine Runde im Lattorion Alternating Work Protocol</h3>
+<p>Der Anfangszustand bindet Netzwerk, Header und Konfiguration. Das Labor nutzt zwei Runden. v2 ist das Nachweisformat, LAWP-0 das Protokoll.</p>
+<dl>
+<dt>01 · Speicherphase</dt><dd>Die CPU testet eine Nonce mit Argon2d v1.3. Ein SHA-256-Ziel entscheidet über die nächste Suche.</dd>
+<dt>02 · Parallel search</dt><dd>Weitere Nonces werden gegen ein SHA-256-Ziel geprüft. OpenCL parallelisiert diese Suche. Die CPU nutzt dieselben Eingaben. Rust prüft GPU-Treffer nach.</dd>
+<dt>03 · State transition</dt><dd>Vorzustand, Argon2-Ausgabe, beide Prüfsummen und Rundennummer bestimmen den Folgezustand.</dd>
+</dl>
+<h3>Prüfung und Hardware</h3>
+<p>Zwei Runden belegen 87 Byte. Die Prüfung rekonstruiert aus Commitment und Nonce-Paaren nur die erfolgreichen Schritte. Prüfkosten und ungültiger Verkehr müssen gemessen werden.</p>
+<p>Konsens prüft Ergebnisse, keine Geräte. Lastverteilung, Energieeffizienz und ASIC-Resistenz sind nicht nachgewiesen.</p>
+<p class="ref">Projektquellen · LAWP-0.md, POW_DESIGN.md, LAWP_MEASUREMENTS.md</p></section>
+<section id="chain"><small>04 / Layer 1</small><h2>Zweige und Anreize</h2>
+<p class="lead">Kumulierte Arbeit entscheidet zwischen Zweigen. Bei Wechsel kann die Bestätigungstiefe sinken.</p>
+<h3>Bedeutung einer Bestätigung</h3>
+<p>Die Spitze zählt als eins. Block 98 hat bei Spitze 100 Tiefe drei auf demselben Zweig, sonst null.</p>
+<p>Nach Zweigwechsel können gültige Zahlungen zurück in den Mempool. Konflikte können sie ungültig machen. Keine garantierte Finalität.</p>
+<h3>Zwei lokale Profile</h3>
+<p>Das ursprüngliche Labor zahlt keine Prämie. Phase 1 prüft Gebühren, Reife und dynamische Schwierigkeit ohne Geldwert.</p>
+<table><caption>Phase 1 · Testregeln</caption><tbody>
+<tr><th>Blockgröße</th><td>1.048.576 Byte einschließlich Nachweis und Signaturen</td></tr>
+<tr><th>Zeit</th><td>60 Sekunden im Mittel, Anpassung nach jedem Block</td></tr>
+<tr><th>Ausgabe</th><td>Anfangs 100 LTOR, Halbierung alle 1.050.000 Blöcke. Testgrenze 210 Millionen.</td></tr>
+<tr><th>Coinbase</th><td>Höhenprämie und Gebühren, nach 100 weiteren Blöcken verfügbar</td></tr>
+</tbody></table>
+<p>Keine Zuteilung bei Höhe null. Keine verbindlichen Mainnet-Regeln oder Startzeit.</p>
+<p class="ref">Projektquellen · CONSENSUS.md, EXPLORER.md, PHASE1.md</p></section>
+<section id="peers"><small>05 / Netzwerk</small><h2>Peers und Kanäle</h2>
+<p class="lead">Der Blockaustausch braucht Grenzen. Kanäle verlagern wiederkehrende Zahlungen aus der Blockchain.</p>
+<h3>Synchronisierung</h3>
+<p>Gesicherter Abruf prüft Länge, Hexkodierung, Duplikate und Anker. Grenzen sind 32 Einträge pro Seite sowie Zeit- und Bytebudgets.</p>
+<p>Auch authentifizierte Peers können ungültige Blöcke liefern. Die Node prüft sie selbst. Transportmodi bieten unterschiedlichen Schutz.</p>
+<h3>Lattorion Pulse</h3>
+<p>Zwei Parteien signieren Salden. Alice kann Carol über Bob 10 Testeinheiten senden, wenn beide Kanäle genug Liquidität haben.</p>
+<div class="formula">Alice −10  /  Bob +10 −10  /  Carol +10</div>
+<p>Bobs Saldo bleibt gleich, seine Weiterleitungskapazität ändert sich.</p>
+<p>Ein Wächter kann mit neuerem Stand fristgerecht widersprechen. Die Tests laufen isoliert. Öffentliche Durchsetzung ist offen.</p>
+<p class="ref">Projektquellen · NETWORK.md, PULSE_ROUTING.md, PULSE_WATCHTOWER.md</p></section>
+<section id="limits"><small>06 / Prüfung</small><h2>Nachweise und Grenzen</h2>
+<p class="lead">Lokale Ergebnisse belegen keine globale Dezentralisierung, Produktionsleistung oder umfassende Quantensicherheit.</p>
+<h3>Bisherige Tests</h3>
+<p>Geprüft wurden Zahlungen, Mining, Synchronisierung, Zweigwechsel, Wiederherstellung und Windows-Builds. Die Langzeitserie ist unvollständig. Keine öffentliche TPS-Angabe.</p>
+<h3>Unabhängige Prüfung offen</h3>
+<dl>
+<dt>Konsens und Mining</dt><dd>Testvektoren auf anderer Hardware wiederholen. Erzeugung, Prüfung, Energie, Speicher und störenden Verkehr vergleichen.</dd>
+<dt>Wallet und Netzwerk</dt><dd>Wiederherstellung, Signaturkontext, Identitäten, Schlüsselwechsel und Transport getrennt prüfen. ML-DSA verschlüsselt keine Zahlungen.</dd>
+<dt>Öffentlicher Betrieb</dt><dd>Unabhängige Betreiber, Ausfälle und Reorganisationen testen. Signaturen, Genesis, Parameter und Geldregeln vor Aktivierung prüfen.</dd>
+</dl>
+<h3>Einordnung</h3>
+<p>Light Wallet ist ein Entwurf, Pulse ein Prototyp. Keine Freigabe, Startankündigung oder öffentliche Statistikquelle.</p>
+<p class="ref">Quellen · Core 394e57f, ALPHA_NEXT.md, ROADMAP.md und NIST FIPS 204, DOI 10.6028/NIST.FIPS.204.</p></section>
+</main>
+<footer><div class="wrap footlinks"><a href="mining-de.html">LAWP-0 Mining</a><a href="security-de.html">Post-Quanten-Sicherheit</a><a href="tokenomics-de.html">LTOR-Ausgabe</a><a href="explorer-de.html">Blockexplorer</a><a href="downloads-de.html">Downloads</a><a href="developers-de.html">Entwicklerportal</a><a href="media-de.html">Medienpaket</a></div><div class="wrap">
+<div class="footgrid">
+<div><a href="de.html"><img src="assets/logo.svg" width="154" alt="Lattorion Startseite"></a>
+<p>Unabhängige Blockchain-Forschung.<br>Nur lokale Entwicklungsstände.</p></div>
+<div><b>Entdecken</b><a href="de.html#core">Lattorion Core</a><a href="de.html#pulse">Pulse</a><a href="de.html#light">Light Wallet</a><a href="de.html#network">Netzwerkstatistik</a></div>
+<div><b>Forschung</b><a href="technology-de.html">Technik</a><a href="whitepaper-de.html">Whitepaper</a><a href="lattorion-whitepaper-de.pdf" download>PDF ↓</a><a href="journal-de.html">Journal</a></div>
+<div><b>Projekt</b><a href="de.html#roadmap">Fahrplan</a><a href="de.html#faq">FAQ</a><a href="de.html#community">Community</a><a href="#overview">Nach oben ↑</a></div>
+</div>
+<div class="notice"><b>Sicherheit</b><p>Kein öffentliches Mainnet oder offizieller Download. Gib nie Schlüssel oder Passphrasen auf Websites ein. Kein Support per unaufgeforderter Direktnachricht.</p></div>
+</div></footer>
+</body></html>

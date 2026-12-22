@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070917">
+<meta name="description" content="Engineering notes and changes from local development builds. These are not public releases.">
+<title>Development journal · Lattorion</title>
+<link rel="icon" href="assets/signet.svg">
+<link rel="stylesheet" href="style.css">
+<script src="nav.js" defer></script>
+
+
+<link rel="stylesheet" href="portal.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+<!-- preview:start -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lattorion">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Development journal · Lattorion">
+<meta property="og:description" content="Engineering notes and changes from local development builds. These are not public releases.">
+<meta property="og:image" content="https://shorebit-studio.github.io/Lattorion-Website/assets/social-journal.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Development journal · Building Core · Engineering notes and local test results.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Development journal · Lattorion">
+<meta name="twitter:description" content="Engineering notes and changes from local development builds. These are not public releases.">
+<meta name="twitter:image" content="https://shorebit-studio.github.io/Lattorion-Website/assets/social-journal.png">
+<meta name="twitter:image:alt" content="Development journal · Building Core · Engineering notes and local test results.">
+<meta property="og:url" content="https://shorebit-studio.github.io/Lattorion-Website/journal.html">
+<link rel="canonical" href="https://shorebit-studio.github.io/Lattorion-Website/journal.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Development journal · Lattorion","description":"Engineering notes and changes from local development builds. These are not public releases.","inLanguage":"en","url":"https://shorebit-studio.github.io/Lattorion-Website/journal.html","image":"https://shorebit-studio.github.io/Lattorion-Website/assets/social-journal.png"}</script>
+<!-- preview:end -->
+<meta name="robots" content="noindex,nofollow"></head>
+<body id="overview"><a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a href="index.html"><img src="assets/logo.svg" alt="Lattorion" width="158"></a>
+<nav id="links" aria-label="Menu"><a href="index.html">Overview</a><details><summary>Products</summary><div><a href="core.html">Lattorion Core</a><a href="start.html">Getting started</a><a href="downloads.html">Download center</a></div></details><details><summary>Technology</summary><div><a href="mining.html">LAWP-0 mining</a><a href="pulse.html">Lattorion Pulse</a><a href="security.html">Post-quantum security</a><a href="tokenomics.html">LTOR issuance</a><a href="technology.html">Guide (EN)</a><a href="whitepaper.html">Whitepaper (EN)</a></div></details><details><summary>Network</summary><div><a href="explorer.html">Block explorer</a><a href="dashboard.html">Network dashboard</a><a href="progress.html">Development status</a></div></details><details><summary>Resources</summary><div><a href="developers.html">Developer portal</a><a href="journal.html" aria-current="page">Dev log (EN)</a><a href="media.html">Media kit</a><a href="index.html#community">Community (EN)</a><a href="index.html#faq">FAQ (EN)</a></div></details></nav><select class="lang" aria-label="Language"><option lang="en" value="journal.html" selected>English</option><option lang="de" value="journal-de.html">Deutsch</option><option lang="fr" value="journal-fr.html">Français</option><option lang="es" value="journal-es.html">Español</option></select>
+<span class="status">In development</span>
+<button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links">☰</button>
+</div></header>
+<main id="content" class="reading wrap"><div class="label">Lattorion Network</div><h1>Development journal</h1><p>Engineering notes and changes from local development builds. These are not public releases.</p>
+<section><small>21 December 2026 · Engineering notes</small><h2>What happens when a node stops?</h2>
+<p>A node may stop while it is writing data. On restart, the important question is whether it can identify a consistent history before accepting more work. We rehearsed recovery after forced exits in isolated profiles, including checks on reservations from the older test faucet.</p>
+<p>These checks address specific restart cases. Longer runs with interruptions and competing chain histories are still outstanding.</p></section>
+<section><small>21 December 2026 · Build notes</small><h2>Checking the package behind the interface</h2>
+<p>A screenshot tells you little about the files inside an installer. We compared separate Windows builds and added checks that tie local packages to reviewed source inputs. We also exercised a review policy that requires two distinct signers and checks for revoked approvals.</p>
+<p>Those exercises used offline test material. An approved public download still requires a separate release decision.</p></section>
+<section><small>21 December 2026 · Local builds</small><h2>Changelog</h2>
+<dl><dt>163d6cd · Recovery</dt><dd>Validated legacy faucet reservations and rehearsed recovery after process exits.</dd>
+<dt>539182d · Build review</dt><dd>Checked pinned policy history and compared separate Windows rebuilds.</dd>
+<dt>12b2f8a · Package integrity</dt><dd>Bound build inputs to a reviewed revision and required two distinct, unrevoked signers for alpha review.</dd>
+<dt>e896f38 · Node operations</dt><dd>Added limits to peer synchronization, operator preflight checks and wallet restoration checks.</dd></dl></section><a class="more" href="index.html">← Back to Lattorion</a></main><footer><div class="wrap footlinks"><a href="mining.html">LAWP-0 mining</a><a href="security.html">Post-quantum security</a><a href="tokenomics.html">LTOR issuance</a><a href="explorer.html">Block explorer</a><a href="downloads.html">Download center</a><a href="developers.html">Developer portal</a><a href="media.html">Media kit</a></div><div class="wrap">
+<div class="footgrid">
+<div><a href="index.html"><img src="assets/logo.svg" width="154" alt="Lattorion home"></a>
+<p>Independent blockchain research.<br>Local development builds only.</p></div>
+<div><b>Explore</b><a href="index.html#core">Lattorion Core</a><a href="index.html#pulse">Pulse</a><a href="index.html#light">Light Wallet</a><a href="index.html#network">Network statistics</a></div>
+<div><b>Research</b><a href="technology.html">Technology</a><a href="whitepaper.html">Whitepaper</a><a href="lattorion-whitepaper.pdf" download>Download PDF ↓</a><a href="journal.html">Dev log</a></div>
+<div><b>Project</b><a href="index.html#roadmap">Roadmap</a><a href="index.html#faq">FAQ</a><a href="index.html#community">Community</a><a href="#overview">Back to top ↑</a></div>
+</div>
+<div class="notice"><b>Stay safe</b><p>No public mainnet or official download is available. Never enter private keys, recovery words or wallet passphrases on a website. We do not offer support through unsolicited messages.</p></div>
+</div></footer>
+</body></html>

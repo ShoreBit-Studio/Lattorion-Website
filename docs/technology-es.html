@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070917">
+<meta name="description" content="Sigue un pago hasta el bloque.">
+<title>Tecnología · Lattorion</title>
+<link rel="icon" href="assets/signet.svg">
+<link rel="stylesheet" href="style.css">
+<script src="nav.js" defer></script>
+
+
+<link rel="stylesheet" href="portal.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- generated --><link rel="canonical" href="https://shorebit-studio.github.io/Lattorion-Website/technology-es.html"><meta property="og:url" content="https://shorebit-studio.github.io/Lattorion-Website/technology-es.html"><meta property="og:title" content="Tecnología · Lattorion"><meta property="og:description" content="Sigue un pago hasta el bloque."><meta property="og:image" content="https://shorebit-studio.github.io/Lattorion-Website/assets/social-index.png"><meta name="twitter:card" content="summary_large_image"><!-- endgenerated --><meta name="robots" content="noindex,nofollow"></head>
+<body id="overview"><a class="skip" href="#content">Ir al contenido</a>
+<header><div class="wrap bar">
+<a href="es.html"><img src="assets/logo.svg" alt="Lattorion" width="158"></a>
+<nav id="links" aria-label="Menu"><a href="es.html">Inicio</a><details><summary>Productos</summary><div><a href="core-es.html">Lattorion Core</a><a href="start-es.html">Primeros pasos</a><a href="downloads-es.html">Descargas</a></div></details><details><summary>Tecnología</summary><div><a href="mining-es.html">Minería LAWP-0</a><a href="pulse-es.html">Lattorion Pulse</a><a href="security-es.html">Seguridad poscuántica</a><a href="tokenomics-es.html">Emisión de LTOR</a><a href="technology-es.html" aria-current="page">Guía</a><a href="whitepaper-es.html">Libro blanco</a></div></details><details><summary>Red</summary><div><a href="explorer-es.html">Explorador de bloques</a><a href="dashboard-es.html">Panel de red</a><a href="progress-es.html">Progreso</a></div></details><details><summary>Recursos</summary><div><a href="developers-es.html">Portal de desarrollo</a><a href="journal-es.html">Diario</a><a href="media-es.html">Kit de prensa</a><a href="es.html#community">Comunidad</a><a href="es.html#faq">Preguntas frecuentes</a></div></details></nav><select class="lang" aria-label="Idioma"><option lang="en" value="technology.html">English</option><option lang="de" value="technology-de.html">Deutsch</option><option lang="fr" value="technology-fr.html">Français</option><option lang="es" value="technology-es.html" selected>Español</option></select>
+<span class="status">En desarrollo</span>
+<button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links">☰</button>
+</div></header>
+<main id="content" class="reading wrap"><div class="label">Lattorion Network</div><h1>Tecnología</h1><p>Sigue un pago hasta el bloque.</p>
+<section><small>01 / Monedero</small><h2>Gastar un pago recibido</h2>
+<p>Con salidas de 6 y 4, pagar 7 con una comisión ficticia de 1 devuelve 2. No es una tarifa.</p>
+<p>Cada nodo comprueba que las salidas existen y siguen disponibles en la rama seleccionada.</p></section>
+<section><small>02 / Autorización</small><h2>Qué protege ML-DSA</h2>
+<p>Core firma en un contexto definido. Cambiar importe o destinatario invalida la firma. El perfil usa RustCrypto ML-DSA-65 según FIPS 204.</p>
+<p>La clave pública ocupa 1952 bytes. Claves y firmas afectan al almacenamiento y la transmisión. Las firmas no ocultan los pagos.</p></section>
+<section><small>03 / Prueba de trabajo</small><h2>Una ronda de LAWP-0</h2>
+<p>El estado inicial vincula red, cabecera y configuración. La CPU prueba un nonce con Argon2d. Una comprobación SHA-256 habilita la búsqueda OpenCL o CPU con las mismas entradas.</p>
+<p>Los dos resultados y el estado anterior determinan la segunda ronda. Se reconstruyen ambas rondas. Rust verifica los resultados de GPU.</p>
+<p>Faltan mediciones de hardware y energía. No se ha demostrado una proporción fija ni resistencia a ASIC.</p></section>
+<section><small>04 / Validación independiente</small><h2>Qué verifica un nodo completo</h2>
+<p>El nodo verifica la prueba, las transacciones y el vínculo al bloque anterior. También funciona sin la interfaz Core.</p></section>
+<section><small>05 / Canales de pago</small><h2>Por qué vigilar Pulse</h2>
+<p>El servicio puede presentar un estado firmado más reciente ante un cierre antiguo dentro del plazo, incluso con el monedero desconectado.</p>
+<p>Pagos directos, rutas y vigilancia funcionan en cadenas aisladas. La liquidación pública sigue pendiente.</p>
+<a class="more" href="es.html#pulse">Probar el enrutamiento →</a></section><a class="more" href="es.html">← Volver a Lattorion</a></main><footer><div class="wrap footlinks"><a href="mining-es.html">Minería LAWP-0</a><a href="security-es.html">Seguridad poscuántica</a><a href="tokenomics-es.html">Emisión de LTOR</a><a href="explorer-es.html">Explorador de bloques</a><a href="downloads-es.html">Descargas</a><a href="developers-es.html">Portal de desarrollo</a><a href="media-es.html">Kit de prensa</a></div><div class="wrap">
+<div class="footgrid">
+<div><a href="es.html"><img src="assets/logo.svg" width="154" alt="Inicio de Lattorion"></a>
+<p>Investigación independiente sobre cadenas de bloques.<br>Solo versiones locales.</p></div>
+<div><b>Explorar</b><a href="es.html#core">Lattorion Core</a><a href="es.html#pulse">Pulse</a><a href="es.html#light">Light Wallet</a><a href="es.html#network">Estadísticas de red</a></div>
+<div><b>Investigación</b><a href="technology-es.html">Tecnología</a><a href="whitepaper-es.html">Libro blanco</a><a href="lattorion-whitepaper-es.pdf" download>PDF ↓</a><a href="journal-es.html">Diario</a></div>
+<div><b>Proyecto</b><a href="es.html#roadmap">Hoja de ruta</a><a href="es.html#faq">FAQ</a><a href="es.html#community">Comunidad</a><a href="#overview">Volver arriba ↑</a></div>
+</div>
+<div class="notice"><b>Seguridad</b><p>Sin red principal ni descarga oficial. Nunca introduzcas claves o frases secretas en sitios web. No ofrecemos soporte por mensajes privados no solicitados.</p></div>
+</div></footer>
+</body></html>

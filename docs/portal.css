@@ -1,0 +1,87 @@
+:root{--accent:#bd96ff;--cyan:#83f3ff;--panel:#11152b;--stroke:#a694fa3d;--radius:20px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.skip{position:fixed;top:-150px;left:1em;z-index:20;background:#211245;padding:12px}
+.skip:focus{top:12px}
+.lang,nav summary{font-size:14px;font-weight:650;cursor:pointer}
+.lang{padding:9px;color:var(--cyan)}
+nav details{position:relative}
+nav summary{margin:0;color:#d7d4ee;list-style:none;padding:12px 0}
+nav summary:after{content:"⌄";margin-left:7px;color:var(--accent)}
+nav details div{position:absolute;top:100%;left:0;min-width:220px;padding:12px;background:#111429;border:1px solid var(--stroke);border-radius:16px;box-shadow:0 20px 50px #03030bb0}
+nav details a{display:block;padding:10px 12px;border-radius:8px}
+nav details a:hover{background:#835fff28}
+.shortcuts,.footlinks{display:flex;flex-wrap:wrap;gap:12px 24px;margin-block:22px}
+.shortcuts a,.footlinks a{color:#c4b8ff;font-size:14px;padding-block:6px}
+.shortcuts a:hover,.footlinks a:hover{color:white}
+.hub{min-height:70vh}
+.hub h1{overflow-wrap:anywhere}
+.hub section{padding-block:26px}
+.hub>p{font-size:20px}
+.tool,.kit a{background:radial-gradient(ellipse at 10% 5%,#33206688,transparent 70%),var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:clamp(16px,4vw,36px);margin-top:30px}
+.tool input{width:100%;margin:12px 0;padding:14px;border:1px solid var(--stroke);background:#090c1d;color:white;border-radius:12px;font:inherit;accent-color:#986dff}
+.tool button{min-height:44px}
+.tool button[aria-pressed=true],#next,.tool form button{background:#6333ce}
+.tool output,.tool label{display:block;margin:20px 0}
+.tool output b{font-size:clamp(16px,4vw,25px);overflow-wrap:anywhere}
+.tool img{border-radius:12px}
+.plot{width:100%;background:#07091d80;padding:0}
+.stages{display:flex;align-items:center;justify-content:space-between;margin-block:24px;color:var(--accent);gap:4px}
+.stages b{border-radius:14px;background:#06082299;border:1px solid #6651ae;padding:4% 2%;font-size:clamp(10px,2vw,18px)}
+.stages .hot{background:#5629b5;color:white;box-shadow:0 0 20px #844ffb88}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
+.kit a{margin-top:10px;padding:18px}
+.kit img{width:100%;height:130px;object-fit:contain;margin-bottom:12px}
+.art{transform-style:preserve-3d}
+#mark{visibility:hidden}
+.art .solid{position:absolute;top:20%;left:34%;width:37%;aspect-ratio:1;transform-style:preserve-3d;transform:rotateZ(-7deg) rotateY(-19deg) rotateX(12deg)}
+.art.ready .solid img{display:block;position:absolute;inset:0;width:100%;filter:drop-shadow(0 0 24px #a367ff75)}
+.solid span{position:absolute;transform-origin:0 0;background:linear-gradient(#c8a9ff,#743bf5 12%,#311066 85%,#a771ff)}
+.solid:after{content:"";position:absolute;inset:0;transform:translateZ(1px);clip-path:polygon(3% 91%,44% 12%,50% 9%,72% 9%,43% 67%,97% 67%,86% 90%);background:linear-gradient(115deg,transparent 28%,#fff6 49%,transparent 62%);background-size:230%}
+.constellation{position:absolute;right:-4%;top:50%;width:57%;transform:translateY(-50%);pointer-events:none}
+.constellation svg{width:100%;background:none;stroke:#b397ff42;stroke-width:1}
+.constellation circle{fill:#bdafff;filter:drop-shadow(0 0 6px #9f8bff)}
+.constellation path:last-child{stroke-dasharray:12 560;stroke:var(--cyan);stroke-width:2}
+@keyframes travel{to{stroke-dashoffset:-572}}
+@keyframes glint{to{background-position:160%}}
+@media(prefers-reduced-motion:no-preference){
+.constellation path:last-child{animation:travel 14s linear infinite}
+.solid:after{animation:glint 10s ease infinite alternate}
+.solid{animation:floatup 7s ease infinite alternate}
+.stages .hot{animation:rise .35s ease}
+}
+@keyframes floatup{to{translate:0 -9px}}
+@media(max-width:800px){
+nav details div{position:static;box-shadow:none;padding:0 10px}
+nav summary{width:100%;padding:12px}
+.constellation{width:100%;right:0;top:auto;bottom:2%;transform:none}
+header .status{display:none}
+header .lang{margin-left:auto}
+.stages{gap:1px;font-size:10px}
+.stages b{padding:10px 3px}
+.tool .shortcuts{gap:8px}
+.tool button{padding:9px 13px}
+}
+@media print{.skip{display:none}}
+
+
+.hub h1,.hub h2,.hub h3,.hub button,.hub p{overflow-wrap:anywhere}
+.hub .tool{min-width:0}
+header nav details[open] summary{color:var(--cyan)}
+.solid span{backface-visibility:visible}
+@media(min-width:801px){nav details:last-child div{right:0;left:auto}}
+@media(max-width:800px){nav details{width:100%}.art .solid{left:32%}}
+
+@media(prefers-reduced-motion:reduce){.solid,.constellation *{animation:none!important}}
+.paused .solid:after{animation-play-state:paused}
+nav details[open] summary{color:#87ecff}
+select.lang{border:1px solid var(--stroke);border-radius:11px;background:#13152b;color:#e3ddff;padding:9px 5px;max-width:112px;cursor:pointer;font:600 14px Manrope,sans-serif}
+html:not(:lang(en)) h1,html:not(:lang(en)) h2,html:not(:lang(en)) h3,.highlights b,.sequence button,.choices b{overflow-wrap:anywhere}
+html:not(:lang(en)) .intro h1{font-size:clamp(36px,4.7vw,68px)}
+html:not(:lang(en)) .intro{max-width:55%}
+html:not(:lang(en)) .intro p{max-width:94%}
+@media(min-width:801px) and (max-width:1230px){header .status{display:none}nav{gap:10px}nav summary{font-size:13px}}
+@media(min-width:801px) and (max-width:910px){header .bar{width:97%}header .bar img{width:110px}nav summary{font-size:12px}}
+@media(max-width:800px){html:not(:lang(en)) .intro{max-width:100%}html:not(:lang(en)) .intro h1{font-size:clamp(28px,8.5vw,56px)}select.lang{max-width:105px;font-size:13px}.choices b{font-size:11px}.sequence button{min-width:0}}
+
+
+@media print{html:not(:lang(en)) .paper h1{font-size:35pt}}

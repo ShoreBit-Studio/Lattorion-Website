@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070917">
+<meta name="description" content="Follow an LTOR payment from a wallet to a block and see where our research goes next.">
+<title>Technology · Lattorion</title>
+<link rel="icon" href="assets/signet.svg">
+<link rel="stylesheet" href="style.css">
+<script src="nav.js" defer></script>
+
+
+<link rel="stylesheet" href="portal.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+<!-- preview:start -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lattorion">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Technology · Lattorion">
+<meta property="og:description" content="Follow an LTOR payment from a wallet to a block and see where our research goes next.">
+<meta property="og:image" content="https://shorebit-studio.github.io/Lattorion-Website/assets/social-technology.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Technology guide · Inside LAWP-0 · How a PC builds a proof and a node checks it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Technology · Lattorion">
+<meta name="twitter:description" content="Follow an LTOR payment from a wallet to a block and see where our research goes next.">
+<meta name="twitter:image" content="https://shorebit-studio.github.io/Lattorion-Website/assets/social-technology.png">
+<meta name="twitter:image:alt" content="Technology guide · Inside LAWP-0 · How a PC builds a proof and a node checks it.">
+<meta property="og:url" content="https://shorebit-studio.github.io/Lattorion-Website/technology.html">
+<link rel="canonical" href="https://shorebit-studio.github.io/Lattorion-Website/technology.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Technology · Lattorion","description":"Follow an LTOR payment from a wallet to a block and see where our research goes next.","inLanguage":"en","url":"https://shorebit-studio.github.io/Lattorion-Website/technology.html","image":"https://shorebit-studio.github.io/Lattorion-Website/assets/social-technology.png"}</script>
+<!-- preview:end -->
+<meta name="robots" content="noindex,nofollow"></head>
+<body id="overview"><a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a href="index.html"><img src="assets/logo.svg" alt="Lattorion" width="158"></a>
+<nav id="links" aria-label="Menu"><a href="index.html">Overview</a><details><summary>Products</summary><div><a href="core.html">Lattorion Core</a><a href="start.html">Getting started</a><a href="downloads.html">Download center</a></div></details><details><summary>Technology</summary><div><a href="mining.html">LAWP-0 mining</a><a href="pulse.html">Lattorion Pulse</a><a href="security.html">Post-quantum security</a><a href="tokenomics.html">LTOR issuance</a><a href="technology.html" aria-current="page">Guide (EN)</a><a href="whitepaper.html">Whitepaper (EN)</a></div></details><details><summary>Network</summary><div><a href="explorer.html">Block explorer</a><a href="dashboard.html">Network dashboard</a><a href="progress.html">Development status</a></div></details><details><summary>Resources</summary><div><a href="developers.html">Developer portal</a><a href="journal.html">Dev log (EN)</a><a href="media.html">Media kit</a><a href="index.html#community">Community (EN)</a><a href="index.html#faq">FAQ (EN)</a></div></details></nav><select class="lang" aria-label="Language"><option lang="en" value="technology.html" selected>English</option><option lang="de" value="technology-de.html">Deutsch</option><option lang="fr" value="technology-fr.html">Français</option><option lang="es" value="technology-es.html">Español</option></select>
+<span class="status">In development</span>
+<button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links">☰</button>
+</div></header>
+<main id="content" class="reading wrap"><div class="label">Lattorion Network</div><h1>Technology</h1><p>Follow an LTOR payment from a wallet to a block and see where our research goes next.</p>
+<section><small>01 / Wallet</small><h2>Spending a previous payment</h2>
+<p>Imagine your wallet holds two unspent outputs worth 6 and 4 units. To pay 7, it can spend both outputs together. With an illustrative fee of 1, the recipient gets 7 and a new output returns 2 to you. These figures are an example, not a fee schedule.</p>
+<p>Each node checks that the referenced outputs exist and remain unspent. A second transaction cannot spend an output already consumed in that chain history.</p></section>
+<section><small>02 / Authorization</small><h2>What ML-DSA protects</h2>
+<p>Core signs a specific transaction in a defined signing context. If someone changes a recipient or amount after signing, the signature no longer verifies. Our local profile uses ML-DSA-65 from the FIPS 204 family through RustCrypto.</p>
+<p>A public key in this profile occupies 1,952 bytes. Larger keys and signatures make transaction size, storage and relay important design concerns. A signature does not conceal payment details or protect a compromised device.</p></section>
+<section><small>03 / Proof of work</small><h2>Inside a LAWP-0 round</h2>
+<p>The initial state binds the network, header and configuration. The processor tries a nonce with Argon2d. A SHA-256 target check gates the next search, which can run on a GPU using OpenCL. The CPU implementation uses the same inputs.</p>
+<p>The next round depends on the previous state and both results. The lab format uses two rounds. A verifier reconstructs them from the submitted values, and the Rust implementation checks GPU results again.</p>
+<p>We still need measurements across hardware and energy budgets. No fixed CPU/GPU ratio or ASIC resistance has been established.</p></section>
+<section><small>04 / Independent validation</small><h2>What a full node checks</h2>
+<p>A successful mining result alone cannot authorize a payment. Each full node also checks the transactions and the block’s relationship to its parent. Core lets you inspect the local chain. Its node component can run separately from the desktop.</p></section>
+<section><small>05 / Payment channels</small><h2>Why Pulse needs a watchtower</h2>
+<p>Two parties can sign successive balances off chain. If one submits an older balance, a watchtower can use evidence of a newer state to challenge it while the wallet is offline. This depends on the monitor noticing the attempt within the allowed time.</p>
+<p>Our isolated experiments cover direct channels, routing and monitoring. Settlement in these experiments runs on separate lab chains. Enforcement on the public network remains future work.</p>
+<a class="more" href="index.html#pulse">Try the routing illustration →</a></section><a class="more" href="index.html">← Back to Lattorion</a></main><footer><div class="wrap footlinks"><a href="mining.html">LAWP-0 mining</a><a href="security.html">Post-quantum security</a><a href="tokenomics.html">LTOR issuance</a><a href="explorer.html">Block explorer</a><a href="downloads.html">Download center</a><a href="developers.html">Developer portal</a><a href="media.html">Media kit</a></div><div class="wrap">
+<div class="footgrid">
+<div><a href="index.html"><img src="assets/logo.svg" width="154" alt="Lattorion home"></a>
+<p>Independent blockchain research.<br>Local development builds only.</p></div>
+<div><b>Explore</b><a href="index.html#core">Lattorion Core</a><a href="index.html#pulse">Pulse</a><a href="index.html#light">Light Wallet</a><a href="index.html#network">Network statistics</a></div>
+<div><b>Research</b><a href="technology.html">Technology</a><a href="whitepaper.html">Whitepaper</a><a href="lattorion-whitepaper.pdf" download>Download PDF ↓</a><a href="journal.html">Dev log</a></div>
+<div><b>Project</b><a href="index.html#roadmap">Roadmap</a><a href="index.html#faq">FAQ</a><a href="index.html#community">Community</a><a href="#overview">Back to top ↑</a></div>
+</div>
+<div class="notice"><b>Stay safe</b><p>No public mainnet or official download is available. Never enter private keys, recovery words or wallet passphrases on a website. We do not offer support through unsolicited messages.</p></div>
+</div></footer>
+</body></html>

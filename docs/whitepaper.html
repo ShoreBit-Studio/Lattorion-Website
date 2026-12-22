@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070917">
+<meta name="description" content="Read the engineering draft covering UTXO payments, ML-DSA-65, alternating proof of work, independent verification and the limits of local experiments.">
+<title>Lattorion technical whitepaper | LAWP-0, payments and Pulse</title>
+<link rel="icon" href="assets/signet.svg">
+<link rel="stylesheet" href="style.css">
+<script src="nav.js" defer></script>
+
+
+<link rel="stylesheet" href="portal.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+<!-- preview:start -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lattorion">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Lattorion technical whitepaper | LAWP-0, payments and Pulse">
+<meta property="og:description" content="Read the engineering draft covering UTXO payments, ML-DSA-65, alternating proof of work, independent verification and the limits of local experiments.">
+<meta property="og:image" content="https://shorebit-studio.github.io/Lattorion-Website/assets/social-whitepaper.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Technical whitepaper · Lattorion Network · Payments, proof of work and Pulse.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lattorion technical whitepaper | LAWP-0, payments and Pulse">
+<meta name="twitter:description" content="Read the engineering draft covering UTXO payments, ML-DSA-65, alternating proof of work, independent verification and the limits of local experiments.">
+<meta name="twitter:image" content="https://shorebit-studio.github.io/Lattorion-Website/assets/social-whitepaper.png">
+<meta name="twitter:image:alt" content="Technical whitepaper · Lattorion Network · Payments, proof of work and Pulse.">
+<meta property="og:url" content="https://shorebit-studio.github.io/Lattorion-Website/whitepaper.html">
+<link rel="canonical" href="https://shorebit-studio.github.io/Lattorion-Website/whitepaper.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Lattorion technical whitepaper | LAWP-0, payments and Pulse","description":"Read the engineering draft covering UTXO payments, ML-DSA-65, alternating proof of work, independent verification and the limits of local experiments.","inLanguage":"en","url":"https://shorebit-studio.github.io/Lattorion-Website/whitepaper.html","image":"https://shorebit-studio.github.io/Lattorion-Website/assets/social-whitepaper.png"}</script>
+<!-- preview:end -->
+<meta name="robots" content="noindex,nofollow"></head>
+<body id="overview"><a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+<a href="index.html"><img src="assets/logo.svg" alt="Lattorion" width="158"></a>
+<nav id="links" aria-label="Menu"><a href="index.html">Overview</a><details><summary>Products</summary><div><a href="core.html">Lattorion Core</a><a href="start.html">Getting started</a><a href="downloads.html">Download center</a></div></details><details><summary>Technology</summary><div><a href="mining.html">LAWP-0 mining</a><a href="pulse.html">Lattorion Pulse</a><a href="security.html">Post-quantum security</a><a href="tokenomics.html">LTOR issuance</a><a href="technology.html">Guide (EN)</a><a href="whitepaper.html" aria-current="page">Whitepaper (EN)</a></div></details><details><summary>Network</summary><div><a href="explorer.html">Block explorer</a><a href="dashboard.html">Network dashboard</a><a href="progress.html">Development status</a></div></details><details><summary>Resources</summary><div><a href="developers.html">Developer portal</a><a href="journal.html">Dev log (EN)</a><a href="media.html">Media kit</a><a href="index.html#community">Community (EN)</a><a href="index.html#faq">FAQ (EN)</a></div></details></nav><select class="lang" aria-label="Language"><option lang="en" value="index.html" selected>English</option><option lang="de" value="de.html">Deutsch</option><option lang="fr" value="fr.html">Français</option><option lang="es" value="es.html">Español</option></select>
+<span class="status">In development</span>
+<button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links">☰</button>
+</div></header>
+<main id="content" class="reading wrap paper">
+<section class="cover">
+<img src="assets/logo.svg" alt="Lattorion" width="180">
+<div class="label">Technical whitepaper · Draft 0.1</div>
+<h1>Lattorion Network</h1>
+<p class="lead">Local verification, post-quantum payment signatures and alternating proof of work on a personal computer.</p>
+<div class="actions"><a class="primary" href="lattorion-whitepaper.pdf" download>Download PDF ↓</a></div>
+<h2>Abstract</h2>
+<p>A person sending LTOR should be able to check the resulting block on the same machine that signed the payment. Lattorion Core combines a wallet, miner, explorer and full node. The node can also run independently. A website is never part of the validation path.</p>
+<p>We describe the local implementation, the experimental LAWP-0 mining protocol and separate research into payment channels. We distinguish running code from proposed production rules. This draft is an engineering overview for review. It does not define a mainnet or announce a release.</p>
+<div class="contents"><a href="#payments">02 · Payments and keys</a><a href="#work">03 · Alternating work</a><a href="#chain">04 · Branches and incentives</a><a href="#peers">05 · Peers and channels</a><a href="#limits">06 · Evidence and limits</a></div>
+<p class="ref">21 December 2026 · Core revision 394e57f · Local profiles only</p>
+</section>
+<section id="payments"><small>02 / Authorization</small><h2>Payments and keys</h2>
+<p class="lead">A wallet signs a request to spend specific outputs. Each node decides independently whether that request is valid.</p>
+<h3>Following the value</h3>
+<p>Each unspent transaction output (UTXO) has a value and a spending condition. Inputs reference earlier outputs. A node checks the references against the branch being validated, rejects repeated or spent inputs and verifies authorization. An accepted payment consumes its inputs and creates new outputs.</p>
+<div class="formula">5 + 5 inputs = 6 to the recipient + 4 in change</div>
+<p>In this fee-free lab example the sender spends both outputs in full. Change is a new output controlled by the sender. In a fee-paying profile the input total minus the output total determines the transaction fee. Amounts use integer arithmetic.</p>
+<h3>Signature scope</h3>
+<p>The local profile uses RustCrypto ML-DSA-65. The signer and verifier use the same canonical message and signing context. Changing a signed amount or recipient invalidates the signature. Algorithm identifiers distinguish ML-DSA parameter sets. A new scheme requires explicit compatibility rules.</p>
+<p>The public key alone takes 1,952 bytes. Keys and signatures count toward storage and relay costs. Throughput estimates must account for actual signed transaction sizes and verification time.</p>
+<h3>Local custody</h3>
+<p>Keystore v1 protects a 32-byte seed using Argon2id (64 MiB, three iterations, one lane) and XChaCha20-Poly1305. Recovery requires the encrypted file and its passphrase. The words alone cannot recreate a lost file. An unlocked, compromised computer remains a risk.</p>
+<p class="ref">Project references · CRYPTOGRAPHY.md, WALLET.md, TOKENOMICS.md</p></section>
+<section id="work"><small>03 / Mining</small><h2>Alternating work</h2>
+<p class="lead">LAWP-0 makes the second search depend on the first. The proof records successful inputs so that a verifier can reconstruct the work.</p>
+<h3>One round of the Lattorion Alternating Work Protocol</h3>
+<p>The starting state binds the network, header and configuration. The following steps describe the two-round lab implementation. The proof format is called v2. That format number is separate from the protocol name LAWP-0.</p>
+<dl>
+<dt>01 · Memory stage</dt><dd>The CPU tries a nonce with Argon2d v1.3. A SHA-256 target check decides whether the result qualifies for the next search.</dd>
+<dt>02 · Parallel search</dt><dd>With a qualifying result, a miner tries further nonces against a SHA-256 target. OpenCL can parallelize those trials. The CPU path uses the same inputs. Rust checks GPU hits again.</dd>
+<dt>03 · State transition</dt><dd>The previous state, Argon2 output, both digests and round number determine the next state. A change to an early result affects subsequent work.</dd>
+</dl>
+<h3>Verification and hardware claims</h3>
+<p>The two-round lab encoding occupies 87 bytes. A verifier reconstructs each step from the commitment and nonce pairs. It need not search through failed candidates. Checking proofs still consumes resources, so invalid traffic and verification cost require separate measurement.</p>
+<p>Consensus checks results, not which devices produced them. Alternating tasks alone cannot enforce a fixed CPU/GPU utilization ratio, establish energy efficiency or demonstrate resistance to specialized hardware.</p>
+<p class="ref">Project references · LAWP-0.md, POW_DESIGN.md, LAWP_MEASUREMENTS.md</p></section>
+<section id="chain"><small>04 / Layer 1</small><h2>Branches and incentives</h2>
+<p class="lead">A node evaluates competing histories by cumulative work. A payment’s depth can decrease if the selected branch changes.</p>
+<h3>What a confirmation means</h3>
+<p>The explorer counts the selected tip as depth one. An ancestor has depth equal to the selected height minus its own height plus one. A block outside that branch has depth zero. For example, a payment in block 98 has depth three at tip 100 if both are on the selected branch.</p>
+<p>After a reorganization, displaced payments may return to the pending pool if they remain valid. A conflicting spend can make them invalid. Depth gives evidence of work above a payment, without guaranteeing finality.</p>
+<h3>Two distinct local profiles</h3>
+<p>The original LAWP lab has no mining reward. A separate Phase 1 trial exercises fees, coinbase maturity and dynamic difficulty. The following values apply only to that trial. They have no monetary value.</p>
+<table><caption>Phase 1 local test rules</caption><tbody>
+<tr><th>Block budget</th><td>1,048,576 serialized bytes, including proof and signatures</td></tr>
+<tr><th>Timing</th><td>60-second target on average, with work recalculated after each accepted block</td></tr>
+<tr><th>Issuance trial</th><td>100 LTOR initially, halving every 1,050,000 blocks. Trial ceiling of 210 million LTOR.</td></tr>
+<tr><th>Coinbase</th><td>Height subsidy plus actual fees, spendable after 100 further blocks</td></tr>
+</tbody></table>
+<p>Height zero has no allocation. These test settings do not commit a public network to an issuance schedule or launch date.</p>
+<p class="ref">Project references · CONSENSUS.md, EXPLORER.md, PHASE1.md</p></section>
+<section id="peers"><small>05 / Network</small><h2>Peers and channels</h2>
+<p class="lead">Nodes need bounded ways to exchange blocks. Payment channels address a different problem by moving repeated updates off the base chain.</p>
+<h3>Synchronization</h3>
+<p>The secure lab fetch path checks block identifiers for length, hexadecimal encoding, duplicates and a repeated anchor before requesting blocks. It limits a page to 32 entries and imposes time and outbound byte budgets. These limits reduce the work a single request can trigger.</p>
+<p>Transport identity and consensus are separate checks. A peer can send an invalid candidate over an authenticated connection. The receiving node must still validate it. Compatibility modes in the lab do not all provide the same transport protection.</p>
+<h3>Lattorion Pulse</h3>
+<p>A channel records successive balances signed by both parties. Consider Alice and Carol, who each share a channel with Bob. Alice can route 10 test units to Carol through Bob if both directions have enough available liquidity.</p>
+<div class="formula">Alice −10  /  Bob +10 −10  /  Carol +10</div>
+<p>Bob’s total stays unchanged in this example, but his capacity to forward the next payment changes. The parties must account for channel balances separately.</p>
+<p>A watchtower can retain evidence of a newer signed state and challenge a stale close while a wallet is offline. Protection depends on timely observation and response. Direct payments, routing and monitoring run in isolated experiments. Public base-chain enforcement remains open.</p>
+<p class="ref">Project references · NETWORK.md, PULSE_ROUTING.md, PULSE_WATCHTOWER.md</p></section>
+<section id="limits"><small>06 / Review</small><h2>Evidence and limits</h2>
+<p class="lead">Local results describe specific profiles and hardware. They cannot establish production performance, global decentralization or end-to-end quantum security.</p>
+<h3>What we have exercised</h3>
+<p>Local checks cover signed payments, block production, synchronization, branch changes and recovery. Windows packaging work includes offline review and comparisons between builds. A partial endurance series does not establish sustained availability. We make no public transactions-per-second claim.</p>
+<h3>What still needs independent review</h3>
+<dl>
+<dt>Consensus and mining</dt><dd>Replay the same vectors on independent hardware. Compare proof generation and verification costs, power use, memory behavior and the effect of hostile or delayed traffic.</dd>
+<dt>Wallet and network</dt><dd>Review backup recovery, signing context, peer identity, key rotation and transport separately. ML-DSA addresses signature authorization. It does not encrypt payments or certify the entire application.</dd>
+<dt>Public operation</dt><dd>Exercise independent operators, sustained interruptions and reorganizations. Review release signatures, genesis, parameters and monetary rules before any activation.</dd>
+</dl>
+<h3>How to read this draft</h3>
+<p>The Light Wallet is a design study. Its independent verification model is unresolved. Pulse remains a lab prototype. No official public download, mainnet date or public statistics feed is announced here.</p>
+<p class="ref">Sources · Core project documentation at revision 394e57f, including ALPHA_NEXT.md and ROADMAP.md. Signature standard · NIST FIPS 204, Module-Lattice-Based Digital Signature Standard, DOI 10.6028/NIST.FIPS.204.</p></section>
+</main>
+<footer><div class="wrap footlinks"><a href="mining.html">LAWP-0 mining</a><a href="security.html">Post-quantum security</a><a href="tokenomics.html">LTOR issuance</a><a href="explorer.html">Block explorer</a><a href="downloads.html">Download center</a><a href="developers.html">Developer portal</a><a href="media.html">Media kit</a></div><div class="wrap">
+<div class="footgrid">
+<div><a href="index.html"><img src="assets/logo.svg" width="154" alt="Lattorion home"></a>
+<p>Independent blockchain research.<br>Local development builds only.</p></div>
+<div><b>Explore</b><a href="index.html#core">Lattorion Core</a><a href="index.html#pulse">Pulse</a><a href="index.html#light">Light Wallet</a><a href="index.html#network">Network statistics</a></div>
+<div><b>Research</b><a href="technology.html">Technology</a><a href="whitepaper.html">Whitepaper</a><a href="lattorion-whitepaper.pdf" download>Download PDF ↓</a><a href="journal.html">Dev log</a></div>
+<div><b>Project</b><a href="index.html#roadmap">Roadmap</a><a href="index.html#faq">FAQ</a><a href="index.html#community">Community</a><a href="#overview">Back to top ↑</a></div>
+</div>
+<div class="notice"><b>Stay safe</b><p>No public mainnet or official download is available. Never enter private keys, recovery words or wallet passphrases on a website. We do not offer support through unsolicited messages.</p></div>
+</div></footer>
+</body></html>
