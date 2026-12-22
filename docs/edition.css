@@ -23,3 +23,21 @@ header nav details div{max-height:65dvh;overflow:auto}
 }
 @media print{.pipeline{display:flex;gap:12px;padding:0}.pipeline li{padding:9px;border:1px solid #9782bf;font-size:9pt}.paper #appendix h3{margin-top:1cm}.blueprint{width:100%;height:auto}}
 .team-credit{margin-top:24px;padding-top:16px;border-top:1px solid var(--edge);text-align:center;color:var(--muted);font-size:14px}
+@media screen{
+header nav>a.download-link,.core-release .download-link,.file-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 17px;border-radius:13px;font-size:14px;line-height:1.45;font-weight:700;color:white;background:linear-gradient(115deg,#7542da,#5429bd);border:1px solid #af91ff6b}
+header nav>a.download-link{margin:0;white-space:nowrap}
+header nav>a.download-link:after{display:none}
+header nav>a.download-link:hover,.core-release .download-link:hover,.file-links a:hover{box-shadow:0 0 24px #8654ff45;border-color:#bc9aff}
+.download-band .wrap,.core-release{display:flex;align-items:center;gap:22px;justify-content:space-between}
+.download-band .wrap{border:1px solid var(--edge);background:radial-gradient(ellipse at 5% 0%,#8651f72b,transparent 65%),var(--surface);padding:clamp(22px,4vw,48px);border-radius:24px}
+.download-band h2{margin:0 0 12px}
+.download-band p{max-width:45ch;margin-bottom:12px}
+.file-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:26px 0}
+.file-links a{gap:16px;justify-content:space-between;min-height:66px;padding:16px 20px;font-size:16px}
+.file-links a:last-child{background:var(--surface);color:var(--ink);border-color:#9573df99}
+.file-links a small{font-size:12px;letter-spacing:.06em;color:inherit;background:#ffffff20;border:1px solid #baaaff66;border-radius:8px;padding:4px 8px}
+.download-band .file-links{grid-template-columns:1fr;min-width:min(340px,100%);margin:0}
+.core-release{margin-top:24px;justify-content:flex-start;font-size:15px}
+@media(min-width:1001px) and (max-width:1330px){header nav summary>.glyph{display:none}header nav{gap:10px}header nav>a.download-link{padding-inline:10px}header .bar>a img{width:125px}}
+@media(max-width:850px){.download-band .wrap,.core-release{align-items:stretch;flex-direction:column}.file-links{grid-template-columns:1fr}.download-band .file-links{min-width:0}.file-links a{font-size:14px;gap:5px;padding:13px}}
+}
