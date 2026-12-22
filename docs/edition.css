@@ -22,3 +22,4 @@ header nav details div{max-height:65dvh;overflow:auto}
 @media(max-width:700px){.ecosystem{background-position:center 68%}.edition-links{justify-content:flex-start}.lab button{max-width:100%;overflow-wrap:anywhere}}
 }
 @media print{.pipeline{display:flex;gap:12px;padding:0}.pipeline li{padding:9px;border:1px solid #9782bf;font-size:9pt}.paper #appendix h3{margin-top:1cm}.blueprint{width:100%;height:auto}}
+.team-credit{margin-top:24px;padding-top:16px;border-top:1px solid var(--edge);text-align:center;color:var(--muted);font-size:14px}
