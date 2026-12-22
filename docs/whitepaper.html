@@ -8,13 +8,12 @@
 <title>Lattorion technical whitepaper | LAWP-0, payments and Pulse</title>
 <link rel="icon" href="assets/signet.svg">
 <link rel="stylesheet" href="style.css">
-<script src="nav.js" defer></script>
+<script src="nav.js" defer></script><script src="search-en.js" defer></script>
 
 
 <link rel="stylesheet" href="portal.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-
-<!-- preview:start -->
+<link rel="stylesheet" href="navigation.css"><!-- preview:start -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lattorion">
 <meta property="og:locale" content="en_US">
@@ -37,24 +36,24 @@
 <body id="overview"><a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap bar">
 <a href="index.html"><img src="assets/logo.svg" alt="Lattorion" width="158"></a>
-<nav id="links" aria-label="Menu"><a href="index.html">Overview</a><details><summary>Products</summary><div><a href="core.html">Lattorion Core</a><a href="start.html">Getting started</a><a href="downloads.html">Download center</a></div></details><details><summary>Technology</summary><div><a href="mining.html">LAWP-0 mining</a><a href="pulse.html">Lattorion Pulse</a><a href="security.html">Post-quantum security</a><a href="tokenomics.html">LTOR issuance</a><a href="technology.html">Guide (EN)</a><a href="whitepaper.html" aria-current="page">Whitepaper (EN)</a></div></details><details><summary>Network</summary><div><a href="explorer.html">Block explorer</a><a href="dashboard.html">Network dashboard</a><a href="progress.html">Development status</a></div></details><details><summary>Resources</summary><div><a href="developers.html">Developer portal</a><a href="journal.html">Dev log (EN)</a><a href="media.html">Media kit</a><a href="index.html#community">Community (EN)</a><a href="index.html#faq">FAQ (EN)</a></div></details></nav><select class="lang" aria-label="Language"><option lang="en" value="index.html" selected>English</option><option lang="de" value="de.html">Deutsch</option><option lang="fr" value="fr.html">Français</option><option lang="es" value="es.html">Español</option></select>
+<nav id="links" aria-label="Menu"><a href="index.html">Overview</a><details><summary><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V17H3ZM7 21H17M12 17V21"/></svg>Products</summary><div><a href="core.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V16H3ZM7 20H17M12 16V20"/></svg>Lattorion Core</a><a href="start.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L10 14M9 10L14 5L20 4L19 10L14 15ZM6 13L4 9L10 8M12 17L16 20L17 13"/></svg>Getting started</a><a href="downloads.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V16M7 11L12 16L17 11M4 16V21H20V16"/></svg>Download center</a></div></details><details><summary><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L22 12L12 22L2 12ZM7 12L12 7L17 12L12 17Z"/></svg>Technology</summary><div><a href="mining.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6H18V18H6ZM9 9H15V15H9ZM9 3V6M15 3V6M9 18V21M15 18V21M3 9H6M3 15H6M18 9H21M18 15H21"/></svg>LAWP-0 mining</a><a href="pulse.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H7L10 4L14 20L17 12H22"/></svg>Lattorion Pulse</a><a href="security.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6ZM8 12L11 15L16 9"/></svg>Post-quantum security</a><a href="tokenomics.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3V21H21M6 17Q10 5 21 5"/></svg>LTOR issuance</a><a href="technology.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L2 12L8 19M16 5L22 12L16 19M14 3L10 21"/></svg>Guide</a><a href="whitepaper.html" aria-current="page"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2H15L20 7V22H5ZM9 11H16M9 15H16M9 19H13"/></svg>Whitepaper</a></div></details><details><summary><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17L12 4L20 17ZM4 17H20"/></svg>Network</summary><div><a href="explorer.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L22 7V17L12 22L2 17V7ZM2 7L12 12L22 7M12 12V22"/></svg>Block explorer</a><a href="dashboard.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12H8V20ZM10 20V4H14V20ZM16 20V8H20V20Z"/></svg>Network dashboard</a><a href="progress.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12A9 9 0 1 0 12 3M6 12L10 16L20 5"/></svg>Development status</a></div></details><details><summary><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H10L12 6L14 4H21V19H14L12 21L10 19H3ZM12 6V21"/></svg>Resources</summary><div><a href="developers.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM7 9L10 12L7 15M13 15H17"/></svg>Developer portal</a><a href="journal.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4H20V20H4ZM8 8H16M8 12H16M8 16H13"/></svg>Dev log</a><a href="media.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L10 10L16 16L18 14L21 17M16 8H17V9H16Z"/></svg>Media kit</a><a href="index.html#community">Community</a><a href="index.html#faq">FAQ</a></div></details></nav><div class="utilities"><button id="find" aria-label="Search Lattorion" title="Search Lattorion (Ctrl K)"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg></button><button id="theme" aria-label="Switch theme" title="Switch theme">☼</button></div><select class="lang" aria-label="Language"><option lang="en" value="index.html" selected>English</option><option lang="de" value="de.html">Deutsch</option><option lang="fr" value="fr.html">Français</option><option lang="es" value="es.html">Español</option></select>
 <span class="status">In development</span>
 <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links">☰</button>
 </div></header>
-<main id="content" class="reading wrap paper">
+<main id="content" class="reading wrap paper"><div class="trail"><a class="return" href="index.html">← Back to overview</a><div><a href="index.html">Overview</a> › Technology › <strong>Lattorion Network</strong></div></div>
 <section class="cover">
 <img src="assets/logo.svg" alt="Lattorion" width="180">
 <div class="label">Technical whitepaper · Draft 0.1</div>
-<h1>Lattorion Network</h1>
+<div class="pageart art-whitepaper" aria-hidden="true"><div><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2H15L20 7V22H5ZM9 11H16M9 15H16M9 19H13"/></svg></div></div><h1>Lattorion Network</h1><details class="toc"><summary>On this page</summary><a href="#topic-0">Abstract</a><a href="#topic-1">Payments and keys</a><a href="#topic-2">Alternating work</a><a href="#topic-3">Branches and incentives</a><a href="#topic-4">Peers and channels</a><a href="#topic-5">Evidence and limits</a></details>
 <p class="lead">Local verification, post-quantum payment signatures and alternating proof of work on a personal computer.</p>
 <div class="actions"><a class="primary" href="lattorion-whitepaper.pdf" download>Download PDF ↓</a></div>
-<h2>Abstract</h2>
+<h2 id="topic-0">Abstract</h2>
 <p>A person sending LTOR should be able to check the resulting block on the same machine that signed the payment. Lattorion Core combines a wallet, miner, explorer and full node. The node can also run independently. A website is never part of the validation path.</p>
 <p>We describe the local implementation, the experimental LAWP-0 mining protocol and separate research into payment channels. We distinguish running code from proposed production rules. This draft is an engineering overview for review. It does not define a mainnet or announce a release.</p>
 <div class="contents"><a href="#payments">02 · Payments and keys</a><a href="#work">03 · Alternating work</a><a href="#chain">04 · Branches and incentives</a><a href="#peers">05 · Peers and channels</a><a href="#limits">06 · Evidence and limits</a></div>
 <p class="ref">21 December 2026 · Core revision 394e57f · Local profiles only</p>
 </section>
-<section id="payments"><small>02 / Authorization</small><h2>Payments and keys</h2>
+<section id="payments"><small>02 / Authorization</small><h2 id="topic-1">Payments and keys</h2>
 <p class="lead">A wallet signs a request to spend specific outputs. Each node decides independently whether that request is valid.</p>
 <h3>Following the value</h3>
 <p>Each unspent transaction output (UTXO) has a value and a spending condition. Inputs reference earlier outputs. A node checks the references against the branch being validated, rejects repeated or spent inputs and verifies authorization. An accepted payment consumes its inputs and creates new outputs.</p>
@@ -66,7 +65,7 @@
 <h3>Local custody</h3>
 <p>Keystore v1 protects a 32-byte seed using Argon2id (64 MiB, three iterations, one lane) and XChaCha20-Poly1305. Recovery requires the encrypted file and its passphrase. The words alone cannot recreate a lost file. An unlocked, compromised computer remains a risk.</p>
 <p class="ref">Project references · CRYPTOGRAPHY.md, WALLET.md, TOKENOMICS.md</p></section>
-<section id="work"><small>03 / Mining</small><h2>Alternating work</h2>
+<section id="work"><small>03 / Mining</small><h2 id="topic-2">Alternating work</h2>
 <p class="lead">LAWP-0 makes the second search depend on the first. The proof records successful inputs so that a verifier can reconstruct the work.</p>
 <h3>One round of the Lattorion Alternating Work Protocol</h3>
 <p>The starting state binds the network, header and configuration. The following steps describe the two-round lab implementation. The proof format is called v2. That format number is separate from the protocol name LAWP-0.</p>
@@ -79,7 +78,7 @@
 <p>The two-round lab encoding occupies 87 bytes. A verifier reconstructs each step from the commitment and nonce pairs. It need not search through failed candidates. Checking proofs still consumes resources, so invalid traffic and verification cost require separate measurement.</p>
 <p>Consensus checks results, not which devices produced them. Alternating tasks alone cannot enforce a fixed CPU/GPU utilization ratio, establish energy efficiency or demonstrate resistance to specialized hardware.</p>
 <p class="ref">Project references · LAWP-0.md, POW_DESIGN.md, LAWP_MEASUREMENTS.md</p></section>
-<section id="chain"><small>04 / Layer 1</small><h2>Branches and incentives</h2>
+<section id="chain"><small>04 / Layer 1</small><h2 id="topic-3">Branches and incentives</h2>
 <p class="lead">A node evaluates competing histories by cumulative work. A payment’s depth can decrease if the selected branch changes.</p>
 <h3>What a confirmation means</h3>
 <p>The explorer counts the selected tip as depth one. An ancestor has depth equal to the selected height minus its own height plus one. A block outside that branch has depth zero. For example, a payment in block 98 has depth three at tip 100 if both are on the selected branch.</p>
@@ -94,7 +93,7 @@
 </tbody></table>
 <p>Height zero has no allocation. These test settings do not commit a public network to an issuance schedule or launch date.</p>
 <p class="ref">Project references · CONSENSUS.md, EXPLORER.md, PHASE1.md</p></section>
-<section id="peers"><small>05 / Network</small><h2>Peers and channels</h2>
+<section id="peers"><small>05 / Network</small><h2 id="topic-4">Peers and channels</h2>
 <p class="lead">Nodes need bounded ways to exchange blocks. Payment channels address a different problem by moving repeated updates off the base chain.</p>
 <h3>Synchronization</h3>
 <p>The secure lab fetch path checks block identifiers for length, hexadecimal encoding, duplicates and a repeated anchor before requesting blocks. It limits a page to 32 entries and imposes time and outbound byte budgets. These limits reduce the work a single request can trigger.</p>
@@ -105,7 +104,7 @@
 <p>Bob’s total stays unchanged in this example, but his capacity to forward the next payment changes. The parties must account for channel balances separately.</p>
 <p>A watchtower can retain evidence of a newer signed state and challenge a stale close while a wallet is offline. Protection depends on timely observation and response. Direct payments, routing and monitoring run in isolated experiments. Public base-chain enforcement remains open.</p>
 <p class="ref">Project references · NETWORK.md, PULSE_ROUTING.md, PULSE_WATCHTOWER.md</p></section>
-<section id="limits"><small>06 / Review</small><h2>Evidence and limits</h2>
+<section id="limits"><small>06 / Review</small><h2 id="topic-5">Evidence and limits</h2>
 <p class="lead">Local results describe specific profiles and hardware. They cannot establish production performance, global decentralization or end-to-end quantum security.</p>
 <h3>What we have exercised</h3>
 <p>Local checks cover signed payments, block production, synchronization, branch changes and recovery. Windows packaging work includes offline review and comparisons between builds. A partial endurance series does not establish sustained availability. We make no public transactions-per-second claim.</p>
@@ -118,8 +117,8 @@
 <h3>How to read this draft</h3>
 <p>The Light Wallet is a design study. Its independent verification model is unresolved. Pulse remains a lab prototype. No official public download, mainnet date or public statistics feed is announced here.</p>
 <p class="ref">Sources · Core project documentation at revision 394e57f, including ALPHA_NEXT.md and ROADMAP.md. Signature standard · NIST FIPS 204, Module-Lattice-Based Digital Signature Standard, DOI 10.6028/NIST.FIPS.204.</p></section>
-</main>
-<footer><div class="wrap footlinks"><a href="mining.html">LAWP-0 mining</a><a href="security.html">Post-quantum security</a><a href="tokenomics.html">LTOR issuance</a><a href="explorer.html">Block explorer</a><a href="downloads.html">Download center</a><a href="developers.html">Developer portal</a><a href="media.html">Media kit</a></div><div class="wrap">
+<aside class="after"><b>Related reading</b><div><a href="developers.html">Developer portal ↗</a><a href="progress.html">Development status ↗</a></div><div class="turn"><a href="technology.html"><small>← Previous</small>Technology</a><a href="explorer.html"><small>Next →</small>Block explorer</a></div><a class="return" href="index.html">← Back to overview</a></aside></main>
+<div class="wrap terms"><b>Technical terms</b><details><summary>UTXO</summary><p>An unspent output that a later payment can use.</p></details><details><summary>ML-DSA</summary><p>A signature scheme that lets nodes verify a payment without learning the private key.</p></details><details><summary>LAWP-0</summary><p>Our experimental proof of work alternates memory work and a parallel search.</p></details><details><summary>Pulse</summary><p>Experimental payment channels for exchanging signed balances between blocks.</p></details></div><footer><div class="wrap footlinks"><a href="mining.html">LAWP-0 mining</a><a href="security.html">Post-quantum security</a><a href="tokenomics.html">LTOR issuance</a><a href="explorer.html">Block explorer</a><a href="downloads.html">Download center</a><a href="developers.html">Developer portal</a><a href="media.html">Media kit</a></div><div class="wrap">
 <div class="footgrid">
 <div><a href="index.html"><img src="assets/logo.svg" width="154" alt="Lattorion home"></a>
 <p>Independent blockchain research.<br>Local development builds only.</p></div>
@@ -129,4 +128,4 @@
 </div>
 <div class="notice"><b>Stay safe</b><p>No public mainnet or official download is available. Never enter private keys, recovery words or wallet passphrases on a website. We do not offer support through unsolicited messages.</p></div>
 </div></footer>
-</body></html>
+<button id="up" hidden aria-label="Back to top">↑</button><dialog id="finder" data-empty="No results"><form method="dialog"><button aria-label="Close">×</button></form><label for="query">Search Lattorion</label><input id="query" type="search" maxlength="100" autocomplete="off"><div id="matches" aria-live="polite"></div></dialog></body></html>
